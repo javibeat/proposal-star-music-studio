@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proposal for Star Music Studio — Web Vanguard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0A0A0A;
+    --surface: #141414;
+    --border: #1E1E1E;
+    --copper: #D4956B;
+    --copper-dim: #B87A52;
+    --text: #E8E8E8;
+    --text-dim: #888888;
+    --white: #FFFFFF;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+
+  /* Hero */
+  .hero {
+    padding: 100px 0 80px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-label {
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--copper);
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-size: 40px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .hero p {
+    font-size: 17px;
+    color: var(--text-dim);
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  /* Sections */
+  section { padding: 72px 0; border-bottom: 1px solid var(--border); }
+  section:last-of-type { border-bottom: none; }
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--copper);
+    margin-bottom: 12px;
+  }
+  section h2 {
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 32px;
+  }
+
+  /* Pain Points */
+  .pain-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 16px;
+  }
+  .pain-card h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .pain-card p {
+    font-size: 14px;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+  .pain-number {
+    display: inline-block;
+    width: 28px;
+    height: 28px;
+    line-height: 28px;
+    text-align: center;
+    background: var(--copper);
+    color: var(--bg);
+    border-radius: 50%;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+
+  /* Demo */
+  .demo-section { text-align: center; }
+  .demo-link {
+    display: inline-block;
+    margin-top: 24px;
+    padding: 16px 40px;
+    background: var(--copper);
+    color: var(--bg);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    border-radius: 8px;
+    transition: background 0.2s;
+  }
+  .demo-link:hover { background: var(--copper-dim); }
+  .demo-note {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 14px;
+  }
+
+  /* Deliverables */
+  .deliverables-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .deliverable {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    font-size: 14px;
+  }
+  .deliverable strong {
+    display: block;
+    color: var(--white);
+    margin-bottom: 4px;
+    font-size: 14px;
+  }
+  .deliverable span { color: var(--text-dim); font-size: 13px; }
+
+  /* Pricing */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 8px;
+  }
+  .price-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 36px 28px;
+    text-align: center;
+    position: relative;
+  }
+  .price-card.featured {
+    border-color: var(--copper);
+  }
+  .price-card .badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--copper);
+    color: var(--bg);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 20px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .price-card h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .price-amount {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--copper);
+  }
+  .price-amount span {
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--text-dim);
+  }
+  .price-list {
+    list-style: none;
+    margin-top: 20px;
+    text-align: left;
+  }
+  .price-list li {
+    font-size: 13px;
+    color: var(--text-dim);
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .price-list li:last-child { border-bottom: none; }
+  .price-list li::before {
+    content: '✓';
+    color: var(--copper);
+    margin-right: 8px;
+    font-weight: 700;
+  }
+
+  /* CTA */
+  .cta-section {
+    text-align: center;
+    padding: 80px 0;
+  }
+  .cta-section h2 { margin-bottom: 16px; }
+  .cta-section p { color: var(--text-dim); margin-bottom: 32px; }
+  .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 32px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    transition: all 0.2s;
+  }
+  .btn-primary { background: #25D366; color: #fff; }
+  .btn-primary:hover { background: #1EBE5A; }
+  .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+  .btn-secondary:hover { border-color: var(--copper); color: var(--copper); }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 40px 0;
+    border-top: 1px solid var(--border);
+  }
+  footer a { color: var(--copper); text-decoration: none; }
+  footer p { font-size: 13px; color: var(--text-dim); }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 28px; }
+    .hero { padding: 60px 0 50px; }
+    section { padding: 50px 0; }
+    .deliverables-grid, .pricing-grid { grid-template-columns: 1fr; }
+    .price-amount { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <header class="hero">
+    <div class="hero-label">Proposal</div>
+    <h1>Star Music Studio</h1>
+    <p>A redesign concept to help you convert more visitors into enrolled students.</p>
+  </header>
+
+  <!-- What We Noticed -->
+  <section>
+    <div class="section-label">Analysis</div>
+    <h2>What we noticed</h2>
+
+    <div class="pain-card">
+      <div class="pain-number">1</div>
+      <h3>No course details, pricing, or schedules</h3>
+      <p>Your "Learn" page lists instruments (piano, violin, guitar, drums…) but doesn't show lesson durations, pricing, or availability. Parents and adult learners can't make a decision — they have to call or email first, and most won't.</p>
+    </div>
+
+    <div class="pain-card">
+      <div class="pain-number">2</div>
+      <h3>No way to book online</h3>
+      <p>There's a contact form on /contact — but no trial-lesson booking, no calendar, no WhatsApp button. Every extra step between "I'm interested" and "I booked" costs you potential students.</p>
+    </div>
+
+    <div class="pain-card">
+      <div class="pain-number">3</div>
+      <h3>Thin pages that don't rank</h3>
+      <p>Your Record page is a single sentence. Your homepage is one paragraph with bare stats (300, 15, 20, 2) that lack context. Google needs content to rank you for searches like "music lessons JLT" or "piano classes Dubai Marina."</p>
+    </div>
+  </section>
+
+  <!-- What We Built -->
+  <section class="demo-section">
+    <div class="section-label">Preview</div>
+    <h2>What we built for you</h2>
+    <p>We designed a modern music academy website to show what's possible — course listings, online booking, instructor profiles, and mobile-first design.</p>
+    <a href="https://resonance-music-academy.vercel.app" target="_blank" class="demo-link">View the Demo →</a>
+    <p class="demo-note">Built specifically for music studios in Dubai. Fully customisable to your brand.</p>
+  </section>
+
+  <!-- What's Included -->
+  <section>
+    <div class="section-label">Deliverables</div>
+    <h2>What's included</h2>
+    <div class="deliverables-grid">
+      <div class="deliverable">
+        <strong>Custom Design</strong>
+        <span>Tailored to Star Music Studio's brand and audience</span>
+      </div>
+      <div class="deliverable">
+        <strong>Mobile-First</strong>
+        <span>Responsive on all devices — phones, tablets, desktop</span>
+      </div>
+      <div class="deliverable">
+        <strong>Course Listings</strong>
+        <span>Instruments, pricing, durations — everything a parent needs</span>
+      </div>
+      <div class="deliverable">
+        <strong>WhatsApp Integration</strong>
+        <span>One-tap inquiry button on every page</span>
+      </div>
+      <div class="deliverable">
+        <strong>Online Booking</strong>
+        <span>Trial lesson booking with calendar integration</span>
+      </div>
+      <div class="deliverable">
+        <strong>SEO Foundation</strong>
+        <span>Structured content to rank for music lessons in JLT/Dubai</span>
+      </div>
+      <div class="deliverable">
+        <strong>Instructor Profiles</strong>
+        <span>Teacher bios and qualifications to build trust</span>
+      </div>
+      <div class="deliverable">
+        <strong>Recording Studio Page</strong>
+        <span>Proper showcase of your unique recording facility</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Investment -->
+  <section>
+    <div class="section-label">Investment</div>
+    <h2>Two options</h2>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <h3>Launch</h3>
+        <div class="price-amount">3,000 <span>AED</span></div>
+        <ul class="price-list">
+          <li>Custom 5-page website</li>
+          <li>Mobile responsive design</li>
+          <li>WhatsApp integration</li>
+          <li>Course listings with pricing</li>
+          <li>Contact form</li>
+          <li>Basic SEO setup</li>
+          <li>2 weeks delivery</li>
+        </ul>
+      </div>
+      <div class="price-card featured">
+        <div class="badge">Recommended</div>
+        <h3>Growth</h3>
+        <div class="price-amount">4,500 <span>AED</span></div>
+        <ul class="price-list">
+          <li>Everything in Launch</li>
+          <li>Online booking system</li>
+          <li>Instructor profiles</li>
+          <li>Google Business optimization</li>
+          <li>Recording studio showcase</li>
+          <li>Testimonials section</li>
+          <li>3 months support</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <h2>Let's talk</h2>
+    <p>No commitment — just a quick chat about what you'd like for Star Music Studio.</p>
+    <div class="cta-buttons">
+      <a href="https://wa.me/971585324519?text=Hi%2C%20I%20saw%20the%20proposal%20for%20Star%20Music%20Studio" class="btn btn-primary">
+        💬 WhatsApp
+      </a>
+      <a href="mailto:hello@webvanguard.co?subject=Star%20Music%20Studio%20Proposal" class="btn btn-secondary">
+        ✉ Email Us
+      </a>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="container">
+    <p><a href="https://webvanguard.co" target="_blank">Web Vanguard</a> — Dubai Web Design Agency</p>
+  </div>
+</footer>
+
+</body>
+</html>
